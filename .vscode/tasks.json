@@ -1,11 +1,17 @@
 {
+  // [backend] = added or changed because the Function App code (function_app.py, host.json,
+  // requirements.txt, .venv) moved from the repo root into backend/.
+  // Each task below got an "options.cwd" line so it runs inside backend/ instead of the
+  // repo root. To undo the move, delete the "options" lines marked [backend].
+  //
+  // "${config:azureFunctions.pythonVenv}" is ".venv" (see settings.json). It is a relative
+  // path, so it resolves against the task's cwd: backend/.venv after the move.
   "version": "2.0.0",
   "tasks": [
     {
       "type": "func",
       "label": "func: host start",
-      // Run from backend/, where function_app.py, requirements.txt and .venv now live.
-      "options": { "cwd": "${workspaceFolder}/backend" },
+      "options": { "cwd": "${workspaceFolder}/backend" },  // [backend] new, was the repo root (no "options")
       "command": "host start",
       "problemMatcher": "$func-python-watch",
       "isBackground": true,
@@ -13,17 +19,15 @@
     },
     {
       "label": "check python version",
-      // Run from backend/, where function_app.py, requirements.txt and .venv now live.
-      "options": { "cwd": "${workspaceFolder}/backend" },
+      "options": { "cwd": "${workspaceFolder}/backend" },  // [backend] new, was the repo root (no "options")
       "type": "process",
-      "osx": {
-        "command": "${config:azureFunctions.pythonVenv}/bin/python"
-      },
+      // Top-level "command" is used on macOS and Linux; "windows" overrides it on Windows.
+      // Why not just "osx"/"linux"/"windows" blocks? VS Code's tasks.json rules require a
+      // "command" directly on every task. Per-OS blocks don't count, so leaving it out
+      // shows the warning: Missing property "command". The task still runs either way.
+      "command": "${config:azureFunctions.pythonVenv}/bin/python",
       "windows": {
         "command": "${config:azureFunctions.pythonVenv}\\Scripts\\python.exe"
-      },
-      "linux": {
-        "command": "${config:azureFunctions.pythonVenv}/bin/python"
       },
       "args": [
         "-c",
@@ -33,18 +37,13 @@
     },
     {
       "label": "pip install (functions)",
-      // Run from backend/, where function_app.py, requirements.txt and .venv now live.
-      "options": { "cwd": "${workspaceFolder}/backend" },
+      "options": { "cwd": "${workspaceFolder}/backend" },  // [backend] new, was the repo root (no "options")
       "dependsOn": "check python version",
       "type": "shell",
-      "osx": {
-        "command": "${config:azureFunctions.pythonVenv}/bin/python -m pip install -r requirements.txt"
-      },
+      // Top-level "command" is used on macOS and Linux; "windows" overrides it on Windows.
+      "command": "${config:azureFunctions.pythonVenv}/bin/python -m pip install -r requirements.txt",
       "windows": {
         "command": "${config:azureFunctions.pythonVenv}\\Scripts\\python -m pip install -r requirements.txt"
-      },
-      "linux": {
-        "command": "${config:azureFunctions.pythonVenv}/bin/python -m pip install -r requirements.txt"
       },
       "problemMatcher": []
     }

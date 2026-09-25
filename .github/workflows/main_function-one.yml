@@ -28,6 +28,8 @@ jobs:
     permissions:
       contents: read #This is required for actions/checkout
     # The app code lives in backend/, so every "run:" step in this job runs from there.
+    # The "Azure website"-generated code, did not include the following 2 lines.
+    # I added the following 2 lines so "Azure Function" runs from inside the "backend" folder, so I can keep my backend all in the "backend" folder
     defaults:
       run:
         working-directory: backend
@@ -58,7 +60,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: python-app
-          # Upload steps ignore working-directory, so the backend/ path is spelled out.
+          # The "working-directory: backend" setting above (lines 33-35) only applies to
+          # "run:" steps. This step is a "uses:" step, so it ignores that setting and
+          # starts from the repository root instead. The zip step above created release.zip
+          # inside backend/, so the path has to include "backend/" for this step to find it.
           path: |
             backend/release.zip
             !venv/

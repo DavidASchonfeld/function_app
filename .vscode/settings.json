@@ -1,20 +1,17 @@
 {
-  // The Function App code lives in backend/, not the repo root. These two settings tell the
-  // Azure Functions extension where to find it (projectSubpath) and what to upload (deploySubpath).
-  "azureFunctions.projectSubpath": "backend",
-  "azureFunctions.deploySubpath": "backend",
+  // [backend] = added or changed because the Function App code moved from the repo root
+  // into backend/. To undo the move, apply the "was" values and drop the "new" lines.
+  "azureFunctions.projectSubpath": "backend",                           // [backend] new
+  "azureFunctions.deploySubpath": "backend",                            // [backend] was "."
   "azureFunctions.scmDoBuildDuringDeployment": true,
-  // Relative to backend/ (the project folder above), so this means backend/.venv.
-  "azureFunctions.pythonVenv": ".venv",
+  "azureFunctions.pythonVenv": ".venv",                                 // relative to projectSubpath, so backend/.venv
   "azureFunctions.projectLanguage": "Python",
   "azureFunctions.projectLanguageModel": 2,
   "azureFunctions.projectRuntime": "~4",
   "debug.internalConsoleOptions": "neverOpen",
-  // The virtual environment moved into backend/ along with the code.
-  "python.defaultInterpreterPath": "${workspaceFolder}/backend/.venv",
-  // Where the Azurite VS Code extension stores its local storage files. Without this it
-  // writes them straight into the repo root (the __azurite_db_*.json clutter).
-  "azurite.location": "backend/.azurite",
+  "python.defaultInterpreterPath": "${workspaceFolder}/backend/.venv/bin/python",  // [backend] was "${workspaceFolder}/.venv"
+  "azurite.location": "backend/.azurite",                               // [backend] new, optional: keeps Azurite files out of the repo root
+
   // Turn OFF Microsoft's usage-data collection (telemetry) in Azure Functions Core Tools.
   // Core Tools is the local "func" command-line tool; by default it sends anonymous
   // usage data to Microsoft and prints a notice about it every time it starts.
