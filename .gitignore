@@ -1,3 +1,5 @@
+# Patterns without a leading "/" match in every folder, so they also cover backend/ and frontend/.
+
 # Python
 .venv/
 __pycache__/

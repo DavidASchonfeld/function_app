@@ -1,16 +1,29 @@
 # function_app
 
-Azure Functions app (Python 3.14, v2 programming model). All functions live in `function_app.py`.
+Azure Functions app (Python 3.14, v2 programming model). All functions live in `backend/function_app.py`.
+
+## Folder layout
+
+```
+backend/    the Function App (everything Azure runs and deploys)
+frontend/   the website (HTML/CSS/JS now, Vue later)
+docs/       notes and how-tos
+```
+
+See [docs/reorganizing-into-backend-and-frontend.md](docs/reorganizing-into-backend-and-frontend.md) for why it's laid out this way.
 
 ## Requirements
 
-- **Python 3.14** (pinned in `.python-version`)
+- **Python 3.14** (pinned in `backend/.python-version`)
 - **Node.js LTS** (for Azure Functions Core Tools and Azurite)
 - VS Code with the recommended extensions (prompted on open)
 
 ## Setup (Mac and Windows)
 
+Run everything from `backend/`:
+
 ```bash
+cd backend
 python3.14 -m venv .venv          # Windows: py -3.14 -m venv .venv
 source .venv/bin/activate         # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -18,7 +31,7 @@ npm install                       # installs Core Tools + Azurite (pinned)
 npm install -g azure-functions-core-tools@4   # needed for F5 in VS Code
 ```
 
-Create `local.settings.json` (not committed):
+Create `backend/local.settings.json` (not committed):
 
 ```json
 {
@@ -33,7 +46,7 @@ Create `local.settings.json` (not committed):
 ## Run locally
 
 - **VS Code:** press F5
-- **Terminal:** `npm start`
+- **Terminal:** `cd backend`, then `npm start`
 - Test: http://localhost:7071/api/hello?name=World
 
 ### Azurite (local storage emulator)
@@ -41,8 +54,8 @@ Create `local.settings.json` (not committed):
 Only needed locally, and only for triggers that use storage (queue, blob, timer, durable).
 HTTP-only functions don't need it.
 
-1. Set `"AzureWebJobsStorage": "UseDevelopmentStorage=true"` in `local.settings.json`
-2. Run `npm run azurite` in a second terminal, then start the app
+1. Set `"AzureWebJobsStorage": "UseDevelopmentStorage=true"` in `backend/local.settings.json`
+2. Run `npm run azurite` from `backend/` in a second terminal, then start the app
 
 ## Azure
 

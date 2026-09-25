@@ -1,5 +1,7 @@
 # Instructions for Initializing
 
+> **Note:** The app now lives in `backend/`. Run every command below from that folder (`cd backend` first).
+
 1. Create Virtual Environment
 ``python -m venv .venv``
 2. Activate Virtual Environment

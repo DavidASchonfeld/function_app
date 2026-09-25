@@ -4,6 +4,8 @@
     {
       "type": "func",
       "label": "func: host start",
+      // Run from backend/, where function_app.py, requirements.txt and .venv now live.
+      "options": { "cwd": "${workspaceFolder}/backend" },
       "command": "host start",
       "problemMatcher": "$func-python-watch",
       "isBackground": true,
@@ -11,6 +13,8 @@
     },
     {
       "label": "check python version",
+      // Run from backend/, where function_app.py, requirements.txt and .venv now live.
+      "options": { "cwd": "${workspaceFolder}/backend" },
       "type": "process",
       "osx": {
         "command": "${config:azureFunctions.pythonVenv}/bin/python"
@@ -29,6 +33,8 @@
     },
     {
       "label": "pip install (functions)",
+      // Run from backend/, where function_app.py, requirements.txt and .venv now live.
+      "options": { "cwd": "${workspaceFolder}/backend" },
       "dependsOn": "check python version",
       "type": "shell",
       "osx": {
