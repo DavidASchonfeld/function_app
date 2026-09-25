@@ -12,6 +12,12 @@
   "python.defaultInterpreterPath": "${workspaceFolder}/backend/.venv/bin/python",  // [backend] was "${workspaceFolder}/.venv"
   "azurite.location": "backend/.azurite",                               // [backend] new, optional: keeps Azurite files out of the repo root
 
+  // The Function App's code root is backend/ (that's what gets deployed), so imports are
+  // written as "from core..." / "from api...", never "from backend.core...".
+  // This tells VS Code's Python checker (Pylance) to look in backend/ too, so it stops
+  // underlining those imports as missing.
+  "python.analysis.extraPaths": ["backend"],                            // [backend] new
+
   // host.json has comments in it. The Azure Functions host accepts them, but VS Code
   // would underline them as errors in a plain .json file. "jsonc" = JSON with comments.
   "files.associations": {
@@ -29,13 +35,21 @@
   //
   // NOTE: This only works inside VS Code. If you run "func" from another terminal,
   // set the variable yourself: export FUNCTIONS_CORE_TOOLS_TELEMETRY_OPTOUT=1
+  //
+  // PYTHONPATH=backend lets you run backend scripts from the repo root, e.g.
+  //   python -m integrations.test_connection
+  // because Python then also looks in backend/ for imports like "from core...".
+  // Only applies to NEW terminals (close and reopen the terminal after changing it).
   "terminal.integrated.env.osx": {
-    "FUNCTIONS_CORE_TOOLS_TELEMETRY_OPTOUT": "1"
+    "FUNCTIONS_CORE_TOOLS_TELEMETRY_OPTOUT": "1",
+    "PYTHONPATH": "${workspaceFolder}/backend:${env:PYTHONPATH}"
   },
   "terminal.integrated.env.linux": {
-    "FUNCTIONS_CORE_TOOLS_TELEMETRY_OPTOUT": "1"
+    "FUNCTIONS_CORE_TOOLS_TELEMETRY_OPTOUT": "1",
+    "PYTHONPATH": "${workspaceFolder}/backend:${env:PYTHONPATH}"
   },
   "terminal.integrated.env.windows": {
-    "FUNCTIONS_CORE_TOOLS_TELEMETRY_OPTOUT": "1"
+    "FUNCTIONS_CORE_TOOLS_TELEMETRY_OPTOUT": "1",
+    "PYTHONPATH": "${workspaceFolder}/backend;${env:PYTHONPATH}"
   }
 }
