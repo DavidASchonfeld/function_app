@@ -1,5 +1,15 @@
 {
   "version": "2.0",
+  "extensions": {
+    "http": {
+      // Azure normally adds "/api" to the front of every URL. "" turns that off so
+      // FastAPI (api/main.py) gets the full URL and controls every path itself:
+      // its endpoints under /api, and "/" left free for the frontend.
+      // The "/api" in URLs is unrelated to the api/ folder name; renaming the folder
+      // changes no URLs. FastAPI's URL prefix is set by prefix="/api" in api/main.py.
+      "routePrefix": ""
+    }
+  },
   "extensionBundle": {
     "id": "Microsoft.Azure.Functions.ExtensionBundle",
     "version": "[4.*, 5.0.0)"

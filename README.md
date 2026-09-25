@@ -1,6 +1,18 @@
 # function_app
 
-Azure Functions app (Python 3.14, v2 programming model). All functions live in `backend/function_app.py`.
+Azure Functions app (Python 3.14, v2 programming model).
+
+- `backend/function_app.py` is the entry point Azure loads. It only wires things together.
+- `backend/api/` is a FastAPI app that handles **every** HTTP request. Endpoints live in `backend/api/routers/`.
+- `backend/triggers/` is for non-HTTP triggers (timers, queues, ...).
+
+### Adding an endpoint
+
+1. Create `backend/api/routers/<name>.py` with `router = APIRouter()` and your endpoints (copy `hello.py`).
+2. In `backend/api/main.py`, import it and add `<name>.router` to `ROUTERS`. It is served under `/api`.
+
+`backend/host.json` sets `routePrefix` to `""` so FastAPI sees the full URL and decides the `/api` prefix itself.
+That leaves `/` free for serving the frontend later. FastAPI's interactive docs are at `/docs`.
 
 ## Folder layout
 

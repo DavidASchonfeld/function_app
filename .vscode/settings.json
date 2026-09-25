@@ -12,6 +12,12 @@
   "python.defaultInterpreterPath": "${workspaceFolder}/backend/.venv/bin/python",  // [backend] was "${workspaceFolder}/.venv"
   "azurite.location": "backend/.azurite",                               // [backend] new, optional: keeps Azurite files out of the repo root
 
+  // host.json has comments in it. The Azure Functions host accepts them, but VS Code
+  // would underline them as errors in a plain .json file. "jsonc" = JSON with comments.
+  "files.associations": {
+    "**/host.json": "jsonc"
+  },
+
   // Turn OFF Microsoft's usage-data collection (telemetry) in Azure Functions Core Tools.
   // Core Tools is the local "func" command-line tool; by default it sends anonymous
   // usage data to Microsoft and prints a notice about it every time it starts.
