@@ -1,0 +1,7 @@
+.venv/
+.git/
+__pycache__/
+node_modules/
+local.settings.json
+.vscode/
+.azurite/

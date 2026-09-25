@@ -1,0 +1,46 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "func",
+      "label": "func: host start",
+      "command": "host start",
+      "problemMatcher": "$func-python-watch",
+      "isBackground": true,
+      "dependsOn": "pip install (functions)"
+    },
+    {
+      "label": "check python version",
+      "type": "process",
+      "osx": {
+        "command": "${config:azureFunctions.pythonVenv}/bin/python"
+      },
+      "windows": {
+        "command": "${config:azureFunctions.pythonVenv}\\Scripts\\python.exe"
+      },
+      "linux": {
+        "command": "${config:azureFunctions.pythonVenv}/bin/python"
+      },
+      "args": [
+        "-c",
+        "import sys; sys.exit(0 if sys.version_info[:2] == (3, 14) else 'ERROR: .venv uses Python ' + sys.version.split()[0] + ' but this project requires 3.14. Delete .venv and recreate it with Python 3.14.')"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "pip install (functions)",
+      "dependsOn": "check python version",
+      "type": "shell",
+      "osx": {
+        "command": "${config:azureFunctions.pythonVenv}/bin/python -m pip install -r requirements.txt"
+      },
+      "windows": {
+        "command": "${config:azureFunctions.pythonVenv}\\Scripts\\python -m pip install -r requirements.txt"
+      },
+      "linux": {
+        "command": "${config:azureFunctions.pythonVenv}/bin/python -m pip install -r requirements.txt"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

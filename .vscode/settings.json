@@ -1,0 +1,30 @@
+{
+  "azureFunctions.deploySubpath": ".",
+  "azureFunctions.scmDoBuildDuringDeployment": true,
+  "azureFunctions.pythonVenv": ".venv",
+  "azureFunctions.projectLanguage": "Python",
+  "azureFunctions.projectLanguageModel": 2,
+  "azureFunctions.projectRuntime": "~4",
+  "debug.internalConsoleOptions": "neverOpen",
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv",
+  // Turn OFF Microsoft's usage-data collection (telemetry) in Azure Functions Core Tools.
+  // Core Tools is the local "func" command-line tool; by default it sends anonymous
+  // usage data to Microsoft and prints a notice about it every time it starts.
+  // Setting FUNCTIONS_CORE_TOOLS_TELEMETRY_OPTOUT=1 tells it not to.
+  //
+  // These settings add that variable to every VS Code terminal opened in this project,
+  // one entry per operating system (macOS, Linux, Windows). VS Code tasks and F5
+  // debugging also run in these terminals, so "func host start" gets it too.
+  //
+  // NOTE: This only works inside VS Code. If you run "func" from another terminal,
+  // set the variable yourself: export FUNCTIONS_CORE_TOOLS_TELEMETRY_OPTOUT=1
+  "terminal.integrated.env.osx": {
+    "FUNCTIONS_CORE_TOOLS_TELEMETRY_OPTOUT": "1"
+  },
+  "terminal.integrated.env.linux": {
+    "FUNCTIONS_CORE_TOOLS_TELEMETRY_OPTOUT": "1"
+  },
+  "terminal.integrated.env.windows": {
+    "FUNCTIONS_CORE_TOOLS_TELEMETRY_OPTOUT": "1"
+  }
+}

@@ -1,0 +1,28 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Azure Functions
+local.settings.json
+.python_packages/
+bin/
+obj/
+
+# Azurite (local Azure Storage emulator)
+.azurite/
+__azurite_db*__.json
+__blobstorage__/
+__queuestorage__/
+
+# Node (Core Tools)
+node_modules/
+npm-debug.log*
+
+# Secrets
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
