@@ -28,3 +28,8 @@ npm-debug.log*
 # OS files
 .DS_Store
 Thumbs.db
+
+
+# Data Files from External Sources
+# Smithsonian
+data/Smithsonian/
