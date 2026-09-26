@@ -1,6 +1,6 @@
 # Instructions for Initializing
 
-> **Note:** The app now lives in `backend/`. Run every command below from that folder (`cd backend` first).
+> **Note:** The app now lives in `website/backend/`. Run every command below from that folder (`cd website/backend` first).
 
 1. Create Virtual Environment
 ``python -m venv .venv``

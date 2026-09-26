@@ -1,7 +1,0 @@
-# Files in backend/ that are NOT uploaded to Azure (same syntax as .gitignore).
-# .git/ and .vscode/ were removed from this list: they now live in the repo root, outside backend/.
-.venv/
-__pycache__/
-node_modules/
-local.settings.json
-.azurite/

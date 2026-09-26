@@ -1,0 +1,8 @@
+# Files in backend/ that are NOT uploaded to Azure (same syntax as .gitignore).
+# .git/ and .vscode/ aren't listed: they live outside backend/ (.git/ at the repo root,
+# .vscode/ in website/), so they're never part of the upload.
+.venv/
+__pycache__/
+node_modules/
+local.settings.json
+.azurite/

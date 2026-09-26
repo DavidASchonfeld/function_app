@@ -14,11 +14,16 @@ on:
   push:
     branches:
       - main
+    # Only redeploy when the website or a workflow changes. Pushes that only touch
+    # databricks/, docs/, etc. don't start this workflow.
+    paths:
+      - 'website/**'
+      - '.github/workflows/**'
   workflow_dispatch:
 
 env:
   # Stays '.': the deploy job doesn't check out the repo. It only unzips release.zip, which
-  # already holds just the contents of backend/, so '.' is the app folder there.
+  # already holds just the contents of website/backend/, so '.' is the app folder there.
   AZURE_FUNCTIONAPP_PACKAGE_PATH: '.' # set this to the path to your web app project, defaults to the repository root
   PYTHON_VERSION: '3.14' # set this to the python version to use (supports 3.6, 3.7, 3.8)
 
@@ -27,12 +32,14 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read #This is required for actions/checkout
-    # The app code lives in backend/, so every "run:" step in this job runs from there.
+    # The app code lives in website/backend/, so every "run:" step in this job runs from there.
     # The "Azure website"-generated code, did not include the following 2 lines.
-    # I added the following 2 lines so "Azure Function" runs from inside the "backend" folder, so I can keep my backend all in the "backend" folder
+    # I added the following 2 lines so "Azure Function" runs from inside the "website/backend" folder.
+    # Zipping from inside that folder puts host.json and function_app.py at the top of the zip,
+    # which is where Azure expects them (not inside a website/backend/ folder).
     defaults:
       run:
-        working-directory: backend
+        working-directory: website/backend
 
     steps:
       - name: Checkout repository
@@ -60,12 +67,12 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: python-app
-          # The "working-directory: backend" setting above (lines 33-35) only applies to
+          # The "working-directory: website/backend" setting above only applies to
           # "run:" steps. This step is a "uses:" step, so it ignores that setting and
           # starts from the repository root instead. The zip step above created release.zip
-          # inside backend/, so the path has to include "backend/" for this step to find it.
+          # inside website/backend/, so the path has to include "website/backend/" for this step to find it.
           path: |
-            backend/release.zip
+            website/backend/release.zip
             !venv/
 
   deploy:

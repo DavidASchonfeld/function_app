@@ -15,8 +15,8 @@ Set ONE of the following before running:
 
 Or put them in local.settings.json - this script loads that file automatically.
 
-Run from the backend folder:
-    python -m integrations.test_connection
+Run from the website/backend folder:
+    python -m integrations.databricks_client.test_connection
 """
 
 import sys
