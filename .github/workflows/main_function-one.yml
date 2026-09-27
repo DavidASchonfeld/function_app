@@ -55,13 +55,20 @@ jobs:
           python -m venv venv
           source venv/bin/activate
 
+      # Note: the venv above is only turned on for that one step. Each step runs in a fresh
+      # shell, so this install goes into the build machine's normal Python, not the venv,
+      # and the packages never end up in the zip. That's fine: it still catches a broken
+      # requirements.txt early, and Azure installs the real packages itself (see
+      # "remote-build: true" in the deploy step at the bottom).
       - name: Install dependencies
         run: pip install -r requirements.txt
 
       # Optional: Add step to run tests here
 
+      # -x "venv/*" leaves the venv folder out of the zip. Azure doesn't use it, and it
+      # only made the upload bigger.
       - name: Zip artifact for deployment
-        run: zip release.zip ./* -r
+        run: zip -r release.zip . -x "venv/*"
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
@@ -95,6 +102,16 @@ jobs:
         id: deploy-to-function
         with:
           app-name: 'function-one'
-          slot-name: 'Production'
           package: ${{ env.AZURE_FUNCTIONAPP_PACKAGE_PATH }}
           publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_439E9A73B02C49159E32736E7B0C6149 }}
+          # function-one runs on the "Flex Consumption" plan. Flex apps only accept uploads
+          # the newer way. Without this line, GitHub uploads the old way and Azure answers
+          # "404 Not Found" because that old upload address doesn't exist on Flex apps.
+          # (The "slot-name: Production" line Azure generated was also removed, because
+          # Flex apps don't have deployment slots.)
+          sku: 'flexconsumption'
+          # Tells Azure to install the packages in requirements.txt itself, after the upload.
+          # The build job above does NOT put the packages into the zip (see the note on the
+          # "Create and start virtual environment" step), so without this the app would
+          # start with none of its packages and crash with "No module named ...".
+          remote-build: true
