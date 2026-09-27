@@ -1,0 +1,7 @@
+{
+  "_comment": "Copy this file to genie_config.json and fill in your space IDs. Space IDs are the 32-character hex strings in the agent URL (.../genie/rooms/<space_id>). They aren't secrets, but the real config is gitignored since the IDs are specific to your workspace.",
+  "dev_space_id": "PASTE_DEV_SPACE_ID_HERE",
+  "prod_space_id": "PASTE_PROD_SPACE_ID_HERE",
+  "prod_title": "Fossils",
+  "space_file": "fossils_space.json"
+}

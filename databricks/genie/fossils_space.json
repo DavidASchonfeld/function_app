@@ -1,0 +1,252 @@
+{
+  "description": null,
+  "serialized_space": {
+    "data_sources": {
+      "tables": [
+        {
+          "column_configs": [
+            {
+              "column_name": "access_level",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "continent",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "country",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "county",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "data_source",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "doc_id",
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "doc_type",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "doc_url",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "ft_data_source",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "ft_dates",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "ft_identifier",
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "ft_notes",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "ft_object_type",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "ft_phys_desc",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "ft_place",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "ft_publisher",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "ft_set_name",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "ft_taxonomic_name",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "geo_age_era",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "geo_age_series",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "geo_age_stage",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "geo_age_system",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "indexed_date",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "indexed_names",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "last_updated",
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "latitude",
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "longitude",
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "media_count",
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "object_type",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "online_media_type",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "places",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "record_id",
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "record_link",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "scientific_name",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "state",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "strat_formation",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "strat_group",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "strat_member",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "tax_class",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "tax_family",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "tax_kingdom",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "tax_order",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "tax_phylum",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "timestamp",
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "title",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "title_sort",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "topics",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "unit_code",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            },
+            {
+              "column_name": "usage_flag",
+              "enable_entity_matching": true,
+              "enable_format_assistance": true
+            }
+          ],
+          "identifier": "workspace.default.nmnh_paleo_structured"
+        }
+      ]
+    },
+    "version": 2
+  }
+}

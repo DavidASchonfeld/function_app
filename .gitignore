@@ -11,3 +11,11 @@
 # OS files
 .DS_Store
 Thumbs.db
+
+# Python bytecode cache. Created when importing modules (e.g. genie_common.py);
+# not needed in Git.
+__pycache__/
+
+# Genie Agent config with real space IDs. The .example file is committed instead,
+# so each person fills in their own IDs after copying it.
+databricks/genie/genie_config.json

@@ -21,6 +21,7 @@ website/             open this folder in VS Code
   backend/           the Function App (everything Azure runs and deploys)
   frontend/          the website UI (HTML/CSS/JS now, Vue later)
 databricks/          code that runs ON Databricks (added when needed)
+  genie/             Genie Agent config export/deploy scripts + version-controlled config
 data/                downloaded source data (not committed)
 docs/                notes and how-tos
 ```
@@ -77,3 +78,47 @@ HTTP-only functions don't need it.
 
 Create the Function App on the **Flex Consumption** plan with **Python 3.14**.
 Never run `npm audit fix --force` (it downgrades Core Tools to v3).
+
+## Genie Agent (config as code)
+
+Genie configuration is version-controlled. Changes are developed in a dev agent (`Fossils (dev)`),
+exported to `databricks/genie/fossils_space.json` for review in Git, and deployed to production
+(`Fossils`) from Git. Production is never edited by hand.
+
+Copy `databricks/genie/genie_config.json.example` to `databricks/genie/genie_config.json` and fill in your space
+IDs (the 32-character hex strings in the agent URL, `.../genie/rooms/<space_id>`). The real config is gitignored —
+space IDs aren't secrets, but they're specific to your workspace.
+
+**Version-controlled:** agent config (tables, instructions, sample questions, SQL functions, join specs)
+and benchmark questions. **Not version-controlled:** warehouse, permissions, benchmark run results,
+and conversations.
+
+### Export (dev -> Git)
+
+```bash
+# On the Mac (one-time auth):
+databricks auth login --host https://<workspace-url> --profile fossils
+
+# Export the dev agent's config:
+python databricks/genie/export_genie.py --profile fossils
+
+# Review, commit, and push:
+git diff databricks/genie/fossils_space.json
+git add databricks/genie/fossils_space.json && git commit -m "Genie: ..." && git push
+```
+
+### Deploy (Git -> production)
+
+```bash
+# Preview what would change:
+python databricks/genie/deploy_genie.py --profile fossils --dry-run
+
+# Deploy to production:
+python databricks/genie/deploy_genie.py --profile fossils
+```
+
+Or from Databricks: open `databricks/genie/Genie Sync` and run the export cell, commit and push
+via the Git folder, then run the deploy cell.
+
+> **Possible next step:** run benchmarks via the API (`genie_create_eval_run` in the SDK) to
+> automate post-deploy verification. For now, run benchmarks manually in the UI.
