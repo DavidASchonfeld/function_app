@@ -65,6 +65,8 @@ Create `website/backend/local.settings.json` (not committed):
 - **VS Code:** press F5
 - **Terminal:** `cd website/backend`, then `npm start`
 - Test: http://localhost:7071/api/hello?name=World
+- Run a single backend script from `website/` as a module, e.g. `python -m integrations.databricks_client.test_connection`
+  (VS Code terminals set `PYTHONPATH=backend` so imports resolve; elsewhere, set it yourself)
 
 ### Azurite (local storage emulator)
 
