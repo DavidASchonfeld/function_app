@@ -64,7 +64,7 @@ def get_client(profile: str | None = None) -> WorkspaceClient:
 
 
 def check_sdk_supports_genie(client: WorkspaceClient) -> None:
-    """Verify the installed databricks-sdk has the Genie methods we need.
+    """Verify the installed databricks-sdk has the Genie methods these scripts need.
 
     Serverless notebooks may ship an older preinstalled SDK that lacks
     genie.get_space or genie.update_space.  If either is missing, raise

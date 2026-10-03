@@ -1,4 +1,10 @@
-# Instructions for Initializing
+# Instructions for Initializing (my original setup notes)
+
+> **Outdated. Use [../running-and-deploying.md](../running-and-deploying.md) instead.** It has the current
+> steps for setting up, running locally, deploying, and creating the Function App on Flex Consumption.
+> I'm keeping these notes only as a record of how the project started. Some steps here no longer apply:
+> the venv must be Python 3.14, `npm run setup` (in `website/`) now installs the Node packages, and
+> `npm start` / `npm run dev` (in `website/`) run the app without activating the venv first.
 
 > **Note:** The app now lives in `website/backend/`. Run every command below from that folder (`cd website/backend` first).
 
@@ -38,7 +44,7 @@ By default, it uses port 7071
 
 
 ###
-Instructions for Initializin the "Azure Function" in the Azure Website:
+Instructions for Initializing the "Azure Function" in the Azure Website:
 1. Push your repo to GitHub.
 2. In the Azure Portal, create a Function App:
  - Plan: Flex Consumption

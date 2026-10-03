@@ -82,7 +82,7 @@ class GenieClient:
         Without conversation_id a new conversation is started; with it, the
         question is a follow-up that keeps the earlier context.
         """
-        # Send the question without waiting, so we keep the conversation and message IDs.
+        # Send the question without waiting, so the conversation and message IDs are kept.
         # They're needed to look up WHY a message failed (the SDK's own error leaves that out).
         if conversation_id is None:
             pending = self.client.genie.start_conversation(self.space_id, question)

@@ -1,0 +1,24 @@
+{
+  "private": true,
+  "type": "module",
+  "//": [
+    "COMMENTS (JSON has no comment syntax, so npm lets us use '//' keys for notes):",
+    "One place to set up, run and check the whole website (backend/ + frontend/). Run from website/.",
+    "scripts.setup: installs the Node packages here, in backend/ and in frontend/.",
+    "  The Python venv is created separately (README.md, 'Setup').",
+    "scripts.start / scripts.dev: see scripts/run.js.",
+    "type: module lets the .js files here use 'import' (the modern way to load code in JavaScript).",
+    "scripts.check: type-checks the Python code with Pyright, the checker inside VS Code's Pylance,",
+    "  using pyrightconfig.json, so it reports exactly what VS Code shows."
+  ],
+  "scripts": {
+    "setup": "npm install && npm install --prefix backend && npm install --prefix frontend",
+    "start": "node scripts/run.js start",
+    "dev": "node scripts/run.js dev",
+    "build": "npm run build --prefix frontend",
+    "check": "pyright -p pyrightconfig.json"
+  },
+  "devDependencies": {
+    "pyright": "1.1.414"
+  }
+}

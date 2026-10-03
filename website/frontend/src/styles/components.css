@@ -1,0 +1,605 @@
+/* Styles for the pieces in src/components/. Class names follow block__element--modifier,
+   and each block matches one component, so a component's styles are easy to find. */
+
+/* ---- Buttons ---- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 120ms, border-color 120ms;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--ink-muted);
+  background: var(--sunken);
+}
+
+.button:disabled,
+.button--primary:disabled {
+  border-color: var(--rule);
+  background: var(--sunken);
+  color: var(--ink-muted);
+}
+
+.button--primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.button--primary:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.button--quiet {
+  border-color: transparent;
+  background: transparent;
+}
+
+/* ---- Brand (sidebar and small screens) ---- */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.brand__mark {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--accent);
+}
+
+.brand__name {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.brand__tagline {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  line-height: 1.3;
+}
+
+/* ---- Agent list (sidebar) ---- */
+
+.agent-list__group + .agent-list__group {
+  margin-top: var(--space-5);
+}
+
+.agent-list__heading {
+  margin-bottom: var(--space-2);
+  padding: 0 var(--space-3);
+}
+
+.agent-list__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agent-list__button {
+  display: block;
+  width: 100%;
+  padding: var(--space-3);
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: transparent;
+  text-align: left;
+}
+
+.agent-list__button:hover {
+  background: var(--sunken);
+}
+
+.agent-list__button[aria-current="true"] {
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.agent-list__name {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.agent-list__description {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.sidebar__note {
+  margin-top: auto;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+/* ---- Conversation header ---- */
+
+.header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-4);
+}
+
+.header__titles {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.header__title {
+  font-size: var(--text-xl);
+}
+
+.header__provider {
+  margin-top: var(--space-1);
+}
+
+.header__actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.theme-switch__track {
+  position: relative;
+  width: 2rem;
+  height: 1.125rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 1rem;
+  background: var(--sunken);
+}
+
+/* ::after adds a decorative shape inside the track without extra HTML: here, the round knob. */
+.theme-switch__track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--ink-muted);
+  transition: transform 120ms;
+}
+
+.theme-switch[aria-pressed="true"] .theme-switch__track {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.theme-switch[aria-pressed="true"] /* ::after adds a decorative shape inside the track without extra HTML: here, the round knob. */
+.theme-switch__track::after {
+  background: var(--accent);
+  transform: translateX(0.875rem);
+}
+
+.header__brand,
+.header__picker {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .header__inner {
+    padding-top: var(--space-3);
+    padding-bottom: var(--space-3);
+  }
+
+  .header__title {
+    font-size: var(--text-lg);
+  }
+
+  .header__brand {
+    display: flex;
+    flex-basis: 100%;
+  }
+
+  .header__picker {
+    display: block;
+    flex-basis: 100%;
+  }
+}
+
+.picker__select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+/* ---- Notice (demo mode, problems loading) ---- */
+
+.notice {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--rule-strong);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: var(--text-sm);
+}
+
+.notice__title {
+  font-weight: 600;
+}
+
+/* ---- Empty state ---- */
+
+.empty__title {
+  font-size: var(--text-2xl);
+}
+
+.empty__intro {
+  max-width: 36rem;
+  margin-top: var(--space-3);
+  color: var(--ink-muted);
+}
+
+.empty__label {
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-3);
+}
+
+.starters {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .starters {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.starters__button {
+  width: 100%;
+  height: 100%;
+  padding: var(--space-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
+  line-height: 1.4;
+  text-align: left;
+  transition: border-color 120ms, background-color 120ms;
+}
+
+.starters__button:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ---- One question and its answer ---- */
+
+.exchange {
+  scroll-margin-top: 7rem; /* keeps the question clear of the sticky header when scrolled to */
+}
+
+.exchange + .exchange {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--rule);
+}
+
+.exchange__meta {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+}
+
+/* The catalogue number ("No. 01") gives each question a reference, like a specimen label. */
+.exchange__number {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.exchange__question {
+  margin-top: var(--space-1);
+  font-size: var(--text-xl);
+  font-weight: 400;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.answer {
+  margin-top: var(--space-5);
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--accent);
+}
+
+.answer__by {
+  color: var(--accent);
+}
+
+.answer__text {
+  margin-top: var(--space-2);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.answer__text--empty {
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.answer__block {
+  margin-top: var(--space-5);
+}
+
+.waiting {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  color: var(--ink-muted);
+}
+
+/* A slowly pulsing dot. Stops (stays visible) when reduced motion is on, see base.css. */
+.waiting__dot {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.waiting__elapsed {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.failure {
+  margin-top: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--danger-soft);
+}
+
+.failure__title {
+  font-weight: 600;
+  color: var(--danger);
+}
+
+.failure__actions {
+  margin-top: var(--space-3);
+}
+
+/* ---- Result table ---- */
+
+.result__scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.result__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.result__caption {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+}
+
+.result__table th,
+.result__table td {
+  padding: var(--space-2) var(--space-4);
+  text-align: left;
+  vertical-align: top;
+}
+
+.result__table th {
+  border-bottom: 1px solid var(--rule-strong);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.result__table tbody tr + tr td {
+  border-top: 1px solid var(--rule);
+}
+
+.result__table .is-numeric {
+  text-align: right;
+}
+
+.result__more {
+  margin-top: var(--space-2);
+}
+
+/* A single number (e.g. "how many ...") is shown large instead of as a one-cell table. */
+.figure {
+  display: inline-flex;
+  flex-direction: column;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.figure__value {
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+/* ---- SQL panel ---- */
+
+.sql {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.sql__summary {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sql__body {
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+.sql__code {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  overflow-x: auto;
+  border-radius: var(--radius);
+  background: var(--sunken);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.sql__copied {
+  margin-left: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+/* ---- Suggested follow-up questions ---- */
+
+.suggestions__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.suggestions__button {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  font-size: var(--text-sm);
+  line-height: 1.35;
+  text-align: left;
+}
+
+.suggestions__button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.suggestions__button:disabled {
+  border-color: var(--rule);
+  color: var(--ink-muted);
+}
+
+/* ---- Question box ---- */
+
+.composer__label {
+  display: block;
+  margin-bottom: var(--space-2);
+}
+
+.composer__box {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--rule-strong);
+  border-radius: calc(var(--radius) + 2px);
+  background: var(--surface);
+  /* Two shadows: a 1px line just under the box, and a soft shadow below it
+     (8px down, 24px blur, pulled in 16px so it only shows underneath). */
+  box-shadow: 0 1px 0 var(--rule), 0 8px 24px -16px var(--shadow);
+}
+
+.composer__box:focus-within {
+  border-color: var(--accent);
+}
+
+.composer__input {
+  flex: 1;
+  min-height: 2.75rem;
+  max-height: 12rem;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  background: transparent;
+  line-height: 1.5;
+  resize: none;
+}
+
+/* The whole box shows the focus (border above), so the textarea itself doesn't need a ring. */
+.composer__input:focus-visible {
+  outline: none;
+}
+
+.composer__input::placeholder {
+  color: var(--ink-muted);
+}
+
+.composer__hint {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+/* ---- Reply text (RichText.vue) ---- */
+
+.rich-text__list {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-5);
+}
+
+.rich-text__list li + li {
+  margin-top: var(--space-1);
+}
+
+.rich-text strong {
+  font-weight: 600;
+}
+
+.conversation__notice {
+  margin-top: 0;
+  margin-bottom: var(--space-6);
+}

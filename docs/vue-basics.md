@@ -1,0 +1,207 @@
+# Reading the website code (Vue basics)
+
+The website (`website/frontend/`) is built with **Vue 3** and **Vite**. This page explains enough to read
+and change it without knowing either. It assumes you know Python; JavaScript knowledge helps but isn't needed.
+
+## 1. The big picture: Vue, Vite, and "compiling"
+
+**What runs in the browser.** A browser only understands three things: HTML (the page's content), CSS
+(how it looks) and JavaScript (what it does). Nothing else.
+
+**Vue** is a JavaScript library: code that runs in the browser and draws the page. You describe what the
+page should show for the current data ("if there are no questions yet, show the starter questions"), and
+whenever the data changes, Vue updates the page to match. That saves writing the "find this element and
+change its text" code by hand.
+
+**`.vue` files** are Vue's own file format: a piece of the page with its HTML and JavaScript in one file
+(see section 4). They're pleasant to write, but **a browser can't read them.** They have to be turned into
+plain JavaScript first. That step is called **building** (or compiling).
+
+**Vite** is the tool that does the building. In this project it:
+
+1. turns every `.vue` file into plain JavaScript (using Vue's own compiler, through the plugin
+   `@vitejs/plugin-vue` in `vite.config.js`);
+2. gathers all the JavaScript files, and the packages they use (Vue itself, the fonts), into a few files;
+3. shrinks them (removes spaces and comments) so the page loads faster;
+4. gives each file a name based on its content, like `index-CzSTgfCc.js`, so a browser never shows an old
+   copy after a change;
+5. while you work (`npm run dev`), runs a small web server that rebuilds a file the moment you save it and
+   refreshes the page.
+
+So: **I write `.vue`, `.js` and `.css` files → Vite builds them → the browser runs the result, which
+includes Vue → Vue draws the page.** In production, FastAPI hands the built files to the browser
+([running-and-deploying.md](running-and-deploying.md), "How the website gets built and served").
+
+### Could Vue work without Vite?
+
+**Yes, but not with `.vue` files.** Vue can be loaded straight into a web page with a `<script>` tag, with
+the page's HTML written in strings or in the HTML file, and then "there is no build step"
+([Vue docs: Using Vue from CDN](https://vuejs.org/guide/quick-start.html#using-vue-from-cdn)).
+The browser compiles the templates itself, every time the page loads. That works for small pages, but:
+
+- no `.vue` files: each piece's HTML and JavaScript live apart, and the code becomes harder to organize;
+- no `import` of npm packages (like the fonts used here), and no automatic page refresh while working;
+- the visitor downloads the template compiler too, and the page starts slower.
+
+Other build tools could replace Vite (webpack, Rollup, Parcel). Vite is the one the Vue team recommends:
+
+- **Made by Vue's creator:** "It is created by Evan You, who is also the author of Vue!"
+  ([Vue docs: Tooling](https://vuejs.org/guide/scaling-up/tooling.html)).
+- **Recommended by the Vue team:** the same page says the older Vue CLI "is now in maintenance mode and we
+  recommend starting new projects with Vite" ([Vue docs: Tooling](https://vuejs.org/guide/scaling-up/tooling.html)).
+- **The default for new Vue projects:** `npm create vue@latest`, the official way to start a Vue project, creates
+  one with "a build setup based on Vite" ([Vue docs: Quick Start](https://vuejs.org/guide/quick-start.html)).
+- **Faster than older tools:** older tools rebuild the whole app before showing changes; Vite updates just the
+  file that changed, "without a full page reload or waiting for a rebuild"
+  ([Vite docs: Why Vite](https://vite.dev/guide/why.html)).
+
+## 2. Which files I write, and which are generated
+
+**Only ever edit the first table.** The second is created by tools and is overwritten every time.
+
+### Written by hand (the source code)
+
+| File | What's in it | Needs Vue knowledge? |
+|---|---|---|
+| `src/lib/*.js` | All the logic: calling the API, keeping conversations, formatting numbers, demo data | No, plain JavaScript |
+| `src/styles/*.css` | All the styling. **Colors, fonts and sizes are in `tokens.css`** (see section 6) | No, plain CSS |
+| `src/components/*.vue` | One piece of the page each (the question box, a result table, ...) | Yes, see sections 4–5 |
+| `src/App.vue` | The whole page: puts the pieces together and connects them to `src/lib/` | Yes |
+| `src/main.js` | Starts the website: loads the fonts and styles, then starts Vue | A little |
+| `index.html` | The empty page Vue fills in (title, icon) | No |
+| `public/favicon.svg` | The browser-tab icon. Files in `public/` are copied as they are, not built | No |
+| `vite.config.js` | Vite's settings: where to put the build, and passing `/api` to the backend during `npm run dev` | No |
+| `package.json` | Which packages the website uses (Vue, Vite, fonts) and its commands (`dev`, `build`) | No |
+
+### Generated by tools (never edit)
+
+| File or folder | Made by | What it is |
+|---|---|---|
+| `website/backend/static/index.html` | Vite (`npm run build` / `npm start`) | `index.html`, with links to the built files added |
+| `website/backend/static/assets/index-<code>.js` | Vite | **All** the JavaScript in one file: every `.vue` and `.js` file, plus Vue itself, compiled and shrunk |
+| `website/backend/static/assets/index-<code>.css` | Vite | All the CSS in one file |
+| `website/backend/static/assets/*.woff2`, `*.woff` | Vite | The font files, copied from the font packages |
+| `node_modules/` | `npm install` | The downloaded packages (Vue, Vite, ...) |
+| `package-lock.json` | `npm install` | The exact package versions. Commit it, but don't edit it |
+
+The logic is kept out of the `.vue` files on purpose: most changes then need no Vue knowledge, and Vue could
+be replaced later by rewriting only the `.vue` files.
+
+## 3. How data flows
+
+Data goes **down** (from `App.vue` to the pieces inside it) and events go **up** (from a button back to
+`App.vue`). `App.vue` holds the state and calls `src/lib/`. For example, clicking a starter question:
+
+1. `EmptyState.vue` sends an event: `$emit('ask', question)`.
+2. `App.vue` is listening (`@ask="onAsk"`) and calls `askQuestion()` in `src/lib/conversations.js`.
+3. That adds the question to the conversation, calls the API, and stores the answer when it arrives.
+4. Vue notices the conversation changed and redraws `MessageList.vue` with the new answer.
+
+## 4. What's in a `.vue` file
+
+Each `.vue` file is one piece of the page, in two parts:
+
+```vue
+<!-- A comment at the top says what this piece is. -->
+<script setup>
+// JavaScript: what data the piece receives and what it does when clicked.
+defineProps({ agent: { type: Object, required: true } });  // data passed in by the parent
+defineEmits(["ask"]);                                       // events it sends back to the parent
+</script>
+
+<template>
+  <!-- HTML, with a few extras (section 5) for showing data. -->
+  <h2>Ask {{ agent.name }} a question</h2>
+</template>
+```
+
+Styling isn't in the `.vue` files; it's in `src/styles/components.css`, under the same class names.
+
+## 5. The extras you'll see
+
+### In `<template>`
+
+| You see | It means | Example |
+|---|---|---|
+| `{{ x }}` | Show the value of `x` as text | `{{ agent.name }}` shows "Fossils" |
+| `v-if="..."` / `v-else` | Only show this element when the condition is true | `<EmptyState v-if="!conversation.exchanges.length" />` |
+| `v-for="item in list"` | Repeat this element once per item (like a Python `for` loop) | `<li v-for="q in questions">` |
+| `:key="..."` | A unique ID for each repeated item, so Vue updates the right one | `:key="exchange.id"` |
+| `:name="x"` | Set an attribute or pass data using a JavaScript value, not literal text. `name="x"` passes the text "x"; `:name="x"` passes the variable `x` | `:agent="selectedAgent"` |
+| `@click="f"` | Run `f` when clicked (`@submit`, `@keydown`, `@input` work the same way) | `@click="$emit('ask', question)"` |
+| `$emit('ask', q)` | Tell the parent "the user asked q"; the parent listens with `@ask="..."` | |
+| `v-model="x"` | Keep an input box and the variable `x` in sync, both ways | `<textarea v-model="draft">` |
+| `<AgentList ... />` | Use another `.vue` file (imported in `<script setup>`) | |
+
+### In `<script setup>`
+
+| You see | It means |
+|---|---|
+| `defineProps({...})` | The data this piece receives from its parent (like a function's parameters). |
+| `defineEmits([...])` | The events this piece can send to its parent. |
+| `ref(0)` | A value that **updates the page when it changes**. In JavaScript, read and change it as `x.value`; in the template, just `x`. Example: the seconds counter in `WaitingNotice.vue`. |
+| `reactive({...})` | The same idea for a whole object (used for all the conversations in `App.vue`). |
+| `computed(() => ...)` | See below. |
+| `onMounted(() => ...)` | Run this once, when the piece first appears on the page (e.g. load the agents). |
+| `onBeforeUnmount(() => ...)` | Run this when the piece is about to disappear (e.g. stop a timer). |
+| `nextTick()` | Wait until Vue has finished updating the page (e.g. before scrolling to a new question). |
+
+### `computed`, in more detail (it's used in almost every `.vue` file)
+
+`computed(() => ...)` is a value **worked out from other values**, that keeps itself up to date.
+Think of a formula cell in a spreadsheet: `=A1+B1` recalculates by itself whenever A1 or B1 changes.
+In Python terms, it's like a `@property` that's only recalculated when the values it reads have changed.
+
+```js
+const selectedId = ref("fossils");
+const selectedAgent = computed(() => agents.value.find((agent) => agent.id === selectedId.value));
+```
+
+Whenever `selectedId` changes (someone picks another agent), Vue re-runs the function, `selectedAgent`
+gets the new agent, and every part of the page that shows `selectedAgent` updates. Nobody has to remember
+to update it by hand. Read it as `selectedAgent.value` in JavaScript, or just `selectedAgent` in the template.
+
+Rules of thumb: a `computed` only **reads** values and returns a result; it never changes anything. If
+something needs to be **done** (call the API, start a timer), it goes in a normal function instead.
+
+## 6. Changing the look: design tokens
+
+Every color and font the site uses, plus the shared text sizes, spacing and widths, is defined
+**once**, in `website/frontend/src/styles/tokens.css`, as a named value ("design token"), for example
+`--accent: #96461c;`. All other CSS uses the names (`color: var(--accent);`), never the raw values.
+(Small one-off sizes, like the theme switch's knob, stay next to the component that uses them.)
+
+- **To change the look, change `tokens.css`,** not the component styles. Changing `--accent` there changes the
+  accent color everywhere, in one go.
+- Light and dark mode each have their own set of colors in `tokens.css`. When changing a color, change both,
+  and keep text readable: at least 4.5:1 contrast against its background (any "contrast checker" website can test it).
+- Component styles (`components.css`, `layout.css`) decide *where* things go and which token they use.
+
+## 7. Running it
+
+See [running-and-deploying.md](running-and-deploying.md): `npm run dev` in `website/` while working
+(the page reloads when you save), `npm start` to try it exactly as Azure runs it.
+
+## 8. If you already know React
+
+Vue and React solve the same problem the same basic way (components, props, state that redraws the page).
+The main differences, translated:
+
+| React | Vue (as used here) | Note |
+|---|---|---|
+| A component is a function returning JSX | A `.vue` file with `<script setup>` and `<template>` | The `<script setup>` code runs **once** when the piece is created, not on every redraw. |
+| JSX: `{cond && <X />}`, `{list.map(i => <li key={i.id}>…)}` | Template: `<X v-if="cond" />`, `<li v-for="i in list" :key="i.id">` | HTML with a few `v-` extras instead of JavaScript in HTML. |
+| `className="..."` | `class="..."` | Plain HTML attribute names. |
+| Props: `function Item({ agent })` | `defineProps({ agent: ... })` | Same idea. |
+| Callback props: `<Item onAsk={handleAsk} />` | Events: `<Item @ask="handleAsk" />`, sent with `$emit('ask', q)` | Children announce events instead of calling a function they were given. |
+| `const [x, setX] = useState(0)` | `const x = ref(0)`, then `x.value = 5` | No setter: just assign. |
+| Update state immutably: `setList([...list, item])` | Change it directly: `list.value.push(item)` | Vue watches the objects themselves, so changing them in place is the normal way. That's why `src/lib/conversations.js` changes objects instead of copying them. |
+| `useMemo(() => ..., [a, b])` | `computed(() => ...)` | No dependency list: Vue sees which values are read and tracks them itself. |
+| `useEffect(() => ..., [])` | `onMounted(() => ...)` | Run once when the piece appears. Cleanup: `onBeforeUnmount`. |
+| `useEffect(() => ..., [x])` | `watch(x, () => ...)` | Not used in this project. |
+| Controlled input: `value={x} onChange={e => setX(e.target.value)}` | `v-model="x"` | Two-way binding in one attribute. |
+| `useRef()` to reach a DOM element | `const input = ref(null)` + `ref="input"` on the element | Same name, `ref`, for both state and element references. |
+| Vite / Next.js / Create React App | Vite | Vite works for React too; it's the same tool here. |
+
+The biggest mental shift: React re-runs the whole component function on every change and compares the
+result; Vue tracks exactly which values each part of the page uses and updates only those parts.

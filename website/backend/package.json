@@ -2,14 +2,22 @@
   "private": true,
   "//": [
     "COMMENTS (JSON has no comment syntax, so npm lets us use '//' keys for notes):",
-    "scripts.start: 'cross-env FUNCTIONS_CORE_TOOLS_TELEMETRY_OPTOUT=1' turns OFF Microsoft's",
-    "  usage-data collection (telemetry) in Azure Functions Core Tools (the 'func' command)",
-    "  whenever you run 'npm start'.",
+    "scripts.setup / start / dev: the same commands as in website/ (one folder up). They just run the",
+    "  real ones there (--prefix .. means 'in the folder above'), so they work the same from either folder.",
+    "  npm start: build the website, then serve it and the API at http://localhost:7071",
+    "  npm run dev: the Function App plus the website's dev server at http://localhost:5173",
+    "scripts.functions: ONLY starts the Function App, without building the website (so http://localhost:7071",
+    "  shows just the API). website/scripts/run.js uses it; you rarely need it yourself.",
+    "  'cross-env FUNCTIONS_CORE_TOOLS_TELEMETRY_OPTOUT=1' turns OFF Microsoft's usage-data collection",
+    "  (telemetry) in Azure Functions Core Tools (the 'func' command).",
     "devDependencies.cross-env: a small tool that sets an environment variable the same way on",
     "  macOS, Linux and Windows. Without it, 'VAR=1 func start' would not work on Windows."
   ],
   "scripts": {
-    "start": "cross-env FUNCTIONS_CORE_TOOLS_TELEMETRY_OPTOUT=1 func start",
+    "setup": "npm run setup --prefix ..",
+    "start": "npm start --prefix ..",
+    "dev": "npm run dev --prefix ..",
+    "functions": "cross-env FUNCTIONS_CORE_TOOLS_TELEMETRY_OPTOUT=1 func start",
     "azurite": "azurite --silent --location .azurite"
   },
   "devDependencies": {

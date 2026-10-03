@@ -46,6 +46,16 @@
         "command": "${config:azureFunctions.pythonVenv}\\Scripts\\python -m pip install -r requirements.txt"
       },
       "problemMatcher": []
+    },
+    {
+      // Runs the website on its own dev server (http://localhost:5173), which reloads on every
+      // save and forwards /api calls to the Function App (see frontend/vite.config.js).
+      "label": "frontend: dev",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "type": "shell",
+      "command": "npm run dev",
+      "isBackground": true,
+      "problemMatcher": []
     }
   ]
 }

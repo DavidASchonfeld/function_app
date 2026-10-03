@@ -1,0 +1,86 @@
+/* Page layout: agent sidebar on the left, conversation on the right. The page itself scrolls;
+   the header sticks to the top and the question box to the bottom, so both stay in reach.
+   Below 760px the sidebar is hidden and the header offers an agent picker instead. */
+
+/* Heights: 100vh = the full window height. 100dvh is the same but correct on phones, where the
+   browser's address bar slides in and out. Both are written on purpose: browsers that understand
+   dvh use the second line; older ones ignore it and keep the first. */
+
+.app {
+  display: grid;
+  /* Two columns: the sidebar at its fixed width, and the conversation taking all the rest
+     (1fr = "the remaining space"; minmax(0, ...) lets it shrink so wide tables can't push it wider). */
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  padding: var(--space-5) var(--space-4);
+  background: var(--surface);
+  border-right: 1px solid var(--rule);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The conversation column keeps lines at a readable length, however wide the window is. */
+.column {
+  width: 100%;
+  /* The readable text width plus the padding on both sides. */
+  max-width: calc(var(--measure) + 2 * var(--space-5));
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+}
+
+.conversation {
+  flex: 1;
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-6);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+.composer-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: var(--space-3) 0 var(--space-4);
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 760px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .header {
+    position: static;
+  }
+
+  .column {
+    padding: 0 var(--space-4);
+  }
+}

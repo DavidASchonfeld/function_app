@@ -2,7 +2,7 @@
 
 The repo now has two main parts: the website and the Databricks code. Each part has its own folder.
 
-This is the second reorganization. The first one moved the Function App into `backend/` (see [reorganizing-into-backend-and-frontend.md](reorganizing-into-backend-and-frontend.md)).
+This is the second reorganization. The first one moved the Function App into `backend/` (see [2026-09-24-reorganizing-into-backend-and-frontend.md](2026-09-24-reorganizing-into-backend-and-frontend.md)).
 
 ## The new layout
 

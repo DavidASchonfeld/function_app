@@ -25,7 +25,7 @@ from pathlib import Path
 
 # WorkspaceClient: the Databricks SDK client.
 from databricks.sdk import WorkspaceClient
-# SDK error types we catch in main() to print friendly messages.
+# SDK error types that main() catches to print friendly messages.
 from databricks.sdk.errors import (
     DatabricksError,
     NotFound,
@@ -53,7 +53,7 @@ def export_space(space_id: str, output_path: Path, client: WorkspaceClient) -> P
     # include_serialized_space=True requires CAN EDIT on the space.
     space = client.genie.get_space(space_id, include_serialized_space=True)
 
-    # If serialized_space is empty, we probably lack CAN EDIT permission.
+    # If serialized_space is empty, this identity probably lacks CAN EDIT permission.
     if not space.serialized_space:
         raise PermissionError(
             "No serialized_space returned. Make sure you have CAN EDIT "

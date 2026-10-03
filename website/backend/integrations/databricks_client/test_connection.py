@@ -28,7 +28,7 @@ from core.local_settings import load_local_settings
 
 
 def check_databricks_connection() -> bool:
-    """Log in to Databricks and print who we are logged in as.
+    """Log in to Databricks and print who it's logged in as.
 
     Returns True if the connection worked, False if it did not.
     """

@@ -65,6 +65,22 @@ jobs:
 
       # Optional: Add step to run tests here
 
+      # Build the website (website/frontend, Vue + Vite). Vite writes it into backend/static/
+      # (see frontend/vite.config.js), where FastAPI serves it at "/", so it ends up in the zip
+      # below. backend/static/ is build output, not in Git.
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: 'npm'
+          cache-dependency-path: website/frontend/package-lock.json
+
+      - name: Build the website
+        working-directory: website/frontend
+        run: |
+          npm ci
+          npm run build
+
       # -x "venv/*" leaves the venv folder out of the zip. Azure doesn't use it, and it
       # only made the upload bigger.
       - name: Zip artifact for deployment

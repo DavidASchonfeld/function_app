@@ -18,9 +18,12 @@ __azurite_db*__.json
 __blobstorage__/
 __queuestorage__/
 
-# Node (Core Tools)
+# Node (Core Tools, frontend)
 node_modules/
 npm-debug.log*
+
+# Frontend build output (Vite writes it here; see frontend/vite.config.js).
+backend/static/
 
 # Secrets
 .env

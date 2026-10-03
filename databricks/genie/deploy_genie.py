@@ -25,7 +25,7 @@ from pathlib import Path
 
 # WorkspaceClient: the Databricks SDK client.
 from databricks.sdk import WorkspaceClient
-# SDK error types we catch in main() to print friendly messages.
+# SDK error types that main() catches to print friendly messages.
 from databricks.sdk.errors import (
     DatabricksError,
     NotFound,

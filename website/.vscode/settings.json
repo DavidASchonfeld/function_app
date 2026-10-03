@@ -2,7 +2,7 @@
   // Open the website/ folder in VS Code. This .vscode/ folder sits in website/, next to backend/
   // (the Function App) and frontend/. ${workspaceFolder} = website/.
   // [backend] = needed because the Function App is in the backend/ subfolder, not at the top
-  // of the opened folder. See docs/reorganizing-into-website-and-databricks.md.
+  // of the opened folder. See docs/history/2026-09-26-reorganizing-into-website-and-databricks.md.
   "azureFunctions.projectSubpath": "backend",                           // [backend]
   "azureFunctions.deploySubpath": "backend",                            // [backend] right-click deploy uploads backend/
   "azureFunctions.scmDoBuildDuringDeployment": true,
@@ -19,11 +19,8 @@
   // (dismissing that prompt leaves Source Control empty). "always" opens it automatically.
   "git.openRepositoryInParentFolders": "always",
 
-  // The Function App's code root is backend/ (that's what gets deployed), so imports are
-  // written as "from core..." / "from api...", never "from backend.core...".
-  // This tells VS Code's Python checker (Pylance) to look in backend/ too, so it stops
-  // underlining those imports as missing.
-  "python.analysis.extraPaths": ["backend"],                            // [backend]
+  // Python type-checking settings (including "look in backend/ for imports") are in
+  // ../pyrightconfig.json, so VS Code and `npm run check` use the same ones.
 
   // host.json has comments in it. The Azure Functions host accepts them, but VS Code
   // would underline them as errors in a plain .json file. "jsonc" = JSON with comments.

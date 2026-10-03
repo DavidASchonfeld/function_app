@@ -1,0 +1,89 @@
+/* Design tokens: every color and font the site uses, plus the shared text sizes, spacing and
+   widths. Change the look here, not in component styles (docs/vue-basics.md, "Changing the look").
+   Small one-off sizes, like the theme switch's knob, stay next to the component that uses them.
+   The palette is a natural-history archive: warm paper, ink-dark text and
+   one ochre accent. Every text color meets WCAG AA (4.5:1) against the paper and surface colors.
+
+   Dark mode follows the system unless the theme toggle sets data-theme on <html>
+   (src/lib/theme.js). The dark values are repeated for both cases on purpose: CSS can't
+   share one block between a media query and an attribute selector. */
+
+:root {
+  color-scheme: light;
+
+  --paper: #f4efe4;
+  --surface: #fbf8f1;
+  --sunken: #ebe4d5;
+  --ink: #1f1a14;
+  --ink-muted: #5a5044;
+  --rule: #d6cbb6;
+  --rule-strong: #b4a68c;
+  --accent: #96461c;
+  --accent-ink: #fbf8f1;
+  --accent-soft: #f0e0cf;
+  --danger: #a12a1c;
+  --danger-soft: #f6e1dc;
+  --focus: #96461c;
+  --shadow: rgb(0 0 0 / 0.35); /* black at 35% strength */
+
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem; /* 17px: body text stays comfortably readable */
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.125rem;
+  --leading: 1.6;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --radius: 6px;
+  --measure: 44rem; /* about 70 characters: the longest comfortable line */
+  --sidebar-width: 17.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #16130f;
+    --surface: #1f1b16;
+    --sunken: #29241d;
+    --ink: #ede5d6;
+    --ink-muted: #b2a690;
+    --rule: #3a3229;
+    --rule-strong: #5a4e40;
+    --accent: #e09a62;
+    --accent-ink: #1a140e;
+    --accent-soft: #3a2a1d;
+    --danger: #f08b7b;
+    --danger-soft: #3d1f1a;
+    --focus: #e09a62;
+    --shadow: rgb(0 0 0 / 0.6);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #16130f;
+  --surface: #1f1b16;
+  --sunken: #29241d;
+  --ink: #ede5d6;
+  --ink-muted: #b2a690;
+  --rule: #3a3229;
+  --rule-strong: #5a4e40;
+  --accent: #e09a62;
+  --accent-ink: #1a140e;
+  --accent-soft: #3a2a1d;
+  --danger: #f08b7b;
+  --danger-soft: #3d1f1a;
+  --focus: #e09a62;
+  --shadow: rgb(0 0 0 / 0.6);
+}

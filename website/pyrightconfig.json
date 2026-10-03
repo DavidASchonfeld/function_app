@@ -1,0 +1,17 @@
+// Python type-checking settings, shared by VS Code (Pylance) and `npm run check` (Pyright, the
+// same checker on the command line), so both report exactly the same problems.
+// While this file exists, Pylance ignores the python.analysis.* settings in VS Code.
+{
+  "include": ["backend"],
+  "exclude": ["**/node_modules", "**/__pycache__", "backend/.venv"],
+
+  // backend/ is the code root, so imports are "from core...", never "from backend.core...".
+  "extraPaths": ["backend"],
+
+  // Check against the packages installed in backend/.venv (Python 3.14).
+  "venvPath": "backend",
+  "venv": ".venv",
+  "pythonVersion": "3.14",
+
+  "typeCheckingMode": "basic"
+}
