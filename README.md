@@ -23,7 +23,7 @@ website/             open this folder in VS Code
 databricks/          code that runs ON Databricks (added when needed)
   genie/             Genie Agent config export/deploy scripts + version-controlled config
 data/                downloaded source data (not committed)
-docs/                notes and how-tos
+docs/                notes and how-tos (e.g. Databricks setup)
 ```
 
 See [docs/reorganizing-into-website-and-databricks.md](docs/reorganizing-into-website-and-databricks.md) for why it's laid out this way
@@ -67,6 +67,9 @@ Create `website/backend/local.settings.json` (not committed):
 - Test: http://localhost:7071/api/hello?name=World
 - Run a single backend script from `website/` as a module, e.g. `python -m integrations.databricks_client.test_connection`
   (VS Code terminals set `PYTHONPATH=backend` so imports resolve; elsewhere, set it yourself)
+- Ask any Genie Agent a question (by title or space ID):
+  `python -m integrations.databricks_client.ask_genie --agent "Fossils" "How many fossils are there?"`
+  (add `--conversation-id <id>` for a follow-up). Needs the Databricks setup below.
 
 ### Azurite (local storage emulator)
 
@@ -80,6 +83,12 @@ HTTP-only functions don't need it.
 
 Create the Function App on the **Flex Consumption** plan with **Python 3.14**.
 Never run `npm audit fix --force` (it downgrades Core Tools to v3).
+
+## Databricks setup
+
+The backend logs in to Databricks as a service principal. To create it, put its credentials in
+`local.settings.json`, and grant the permissions each Genie Agent needs, follow
+[docs/databricks-service-principal-setup.md](docs/databricks-service-principal-setup.md).
 
 ## Genie Agent (config as code)
 
