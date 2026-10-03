@@ -66,7 +66,8 @@ Press **Ctrl+C** to stop. Both commands stop everything they started.
 These commands are defined in `website/package.json`, and both run `website/scripts/run.js`, which does
 the actual work (builds, starts the servers, stops them together). You never need to run that file yourself.
 
-Wait for the Function App to print `http_app_func: ... http://localhost:7071//{*route}` before opening the page.
+Wait for the Function App to list its functions (the last one is `website_and_api: http://localhost:7071//{*route}`)
+before opening the page.
 Answers from Genie can take up to a minute.
 
 If the Function App isn't running (or failed to start), the website shows a saved **sample conversation**
@@ -261,13 +262,27 @@ is created, and the portal refuses that setting.
 
 1. Wait for the deploy to finish (part 2, "Watching a deploy").
 2. Check that the app's function is listed: Function App → **Overview → Functions**. You should see
-   `http_app_func`. If the list is empty, the upload didn't contain the app: check the **build** job's log.
-3. Get the access key: Function App → **Functions → App keys**, copy the **default** key.
+   `website_and_api`, `public_website_files` and `public_favicon`. If the list is empty, the upload didn't
+   contain the app: check the **build** job's log.
+3. Get the access key: Function App → **Functions → App keys**, then under **Host keys** click
+   **Show value** next to **default** and copy it.
    The app requires a key on every request (`AuthLevel.FUNCTION` in `website/backend/function_app.py`).
-4. Open `https://<your app's address>/?code=<the key>`. The address is the **Default domain** on the
-   **Overview** page. The website passes the key on to its own API requests.
+4. URL-encode the key. Keys can contain `+`, `/` and `=`, which mean something special in a web address
+   (a `+` is read as a space), so an unencoded key can be rejected even when copied correctly. In a terminal:
 
-Test the API alone: `https://<address>/api/agents?code=<key>` should list the Fossils agent.
+   ```bash
+   python3 -c "import urllib.parse, getpass; print(urllib.parse.quote(getpass.getpass('Paste the key, then press Enter: '), safe=''))"
+   ```
+
+   Paste the key when asked (it stays hidden while you paste); the encoded key is printed.
+   Never save the key in a file in this repo.
+5. Open `https://<your app's address>/?code=<the encoded key>`. The address is the **Default domain** on the
+   **Overview** page: for `function-one` it's `function-one-b8efbyffc8hwcadx.eastus2-01.azurewebsites.net`.
+   The website passes the key on to its own API requests. The website's own files (`/assets/...`,
+   `/favicon.svg`) don't need the key: browsers can't send it for them, so `website/backend/public_files.py`
+   serves them without one. The page itself and the API still need it.
+
+Test the API alone: `https://<address>/api/agents?code=<encoded key>` should list the Fossils agent.
 
 ### If something doesn't work
 

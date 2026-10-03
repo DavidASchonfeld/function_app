@@ -180,8 +180,10 @@ To run it on its own: `npm run azurite` in `website/backend/`.
 the Function App `function-one`, which runs on the **Flex Consumption** plan with **Python 3.14**. Only pushes
 that change `website/` or `.github/workflows/` start a deploy. Watch it in the repository's **Actions** tab.
 
-Open the deployed website with the app's key: `https://<default domain>/?code=<key>` (the key is under
-Function App → Functions → App keys). The website passes the key on to its `/api` calls.
+Open the deployed website with the app's key, URL-encoded:
+`https://function-one-b8efbyffc8hwcadx.eastus2-01.azurewebsites.net/?code=<encoded key>`.
+**How to find and encode the key:** [docs/running-and-deploying.md](docs/running-and-deploying.md), part 3, step 6.
+The website passes the key on to its `/api` calls.
 
 **[docs/running-and-deploying.md](docs/running-and-deploying.md)** explains step by step:
 running it locally, how a push becomes a deploy, and how to set up the Function App in Azure from scratch.
