@@ -5,7 +5,7 @@
     "COMMENTS (JSON has no comment syntax, so npm lets us use '//' keys for notes):",
     "One place to set up, run and check the whole website (backend/ + frontend/). Run from website/.",
     "scripts.setup: installs the Node packages here, in backend/ and in frontend/.",
-    "  The Python venv is created separately (README.md, 'Setup').",
+    "  The Python venv is created separately (README.md, 'Run the website on your computer', step 3).",
     "scripts.start / scripts.dev: see scripts/run.js.",
     "type: module lets the .js files here use 'import' (the modern way to load code in JavaScript).",
     "scripts.check: type-checks the Python code with Pyright, the checker inside VS Code's Pylance,",

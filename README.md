@@ -1,6 +1,133 @@
 # function_app
 
-Azure Functions app (Python 3.14, v2 programming model).
+A website where you ask questions about fossils in plain English and get answers from the data.
+The answers come from a **Genie Agent** in Databricks. The website and its API run as one Azure Function App.
+
+## Run the website on your computer
+
+Follow these steps in order. Steps 1 to 4 are done **once**; after that, you only need step 5.
+
+### Step 1: Install three programs (once)
+
+| Program | Get it from | To check it worked, type this in a terminal | You should see |
+|---|---|---|---|
+| Python 3.14 | https://www.python.org/downloads/ | `python3.14 --version` (Windows: `py -3.14 --version`) | `Python 3.14.` and a number |
+| Node.js (the "LTS" version) | https://nodejs.org/ | `node --version` | `v` and a number |
+| VS Code | https://code.visualstudio.com/ | | |
+
+### Step 2: Open the `website` folder in VS Code (once)
+
+In VS Code, choose **File > Open Folder...** and pick the `website` folder inside this project.
+If VS Code asks to install recommended extensions, say yes.
+
+Open a terminal with **Terminal > New Terminal**. It starts in the `website` folder: the line you type
+on ends in `website %`. **Type every command below in this terminal.**
+
+### Step 3: Install the packages (once)
+
+Copy and paste these lines, one at a time:
+
+```bash
+cd backend
+python3.14 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cd ..
+npm run setup
+```
+
+On Windows, use `py -3.14 -m venv .venv` and `.venv\Scripts\activate` for the second and third lines.
+
+**It worked when** the last lines say `found 0 vulnerabilities`, or list a few vulnerabilities. Those are
+fine (they're in tools that only run on your computer). **Never** run `npm audit fix --force`: it breaks the app.
+
+### Step 4: Create the settings file (once)
+
+Create a new file named `local.settings.json` inside `website/backend/` and paste this into it:
+
+```json
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "AzureWebJobsStorage": "",
+    "DATABRICKS_HOST": "https://<your-workspace>.cloud.databricks.com",
+    "DATABRICKS_CLIENT_ID": "<service principal application ID>",
+    "DATABRICKS_CLIENT_SECRET": "<service principal secret>"
+  }
+}
+```
+
+Replace the three `<...>` values with your Databricks login details. Where to find them:
+[docs/databricks-service-principal-setup.md](docs/databricks-service-principal-setup.md).
+Without them the website still opens, but every question gets an error saying the login is missing.
+
+This file holds passwords, so Git ignores it. Never commit or share it.
+
+### Step 5: Start the website (every time)
+
+**First, make sure your terminal is inside the `website` folder.** The line you type on must end in
+`website %`. If it ends in `function_app %` (the project's top folder), type `cd website` first.
+Then type:
+
+```bash
+npm start
+```
+
+If you run it in the wrong folder, you'll see `npm error enoent Could not read package.json`.
+That just means "there's no list of commands here". Type `cd website` and try again.
+
+> **Why `npm`, if most of this project is Python?**
+>
+> `npm` is best known for installing JavaScript packages, but it does a second job too: it **runs
+> commands that are saved in a file named `package.json`**. Think of `package.json` as a list of
+> shortcuts. `npm start` means "look in the `package.json` in *this* folder and run the command saved
+> under the name `start`". That's also why the folder matters: `npm` only looks in the folder your
+> terminal is in, and this project's list of commands is in `website/package.json`.
+> (`website/backend/` also has one that forwards to it, so `npm start` works there too.)
+>
+> The `start` shortcut runs [website/scripts/run.js](website/scripts/run.js), which does everything for you:
+>
+> 1. Builds the website's pages (the frontend, written in JavaScript).
+> 2. Starts Azurite, a free stand-in for Azure's storage, which the Function App expects to have
+>    (only when the settings file from step 4 doesn't name a real storage account, which is the usual case).
+> 3. Starts the Python Function App (the backend), using the Python environment from step 3. It serves
+>    both the website and the API, the same way Azure does.
+>
+> Without it, you'd type three or four commands in different folders and terminals yourself.
+> `npm` is used because it's already installed with Node.js (which the frontend needs anyway), and
+> because the Azure Functions tools (`func`) and Azurite are themselves `npm` packages. So `npm` is
+> just the launcher here. The Python code still runs in Python.
+
+Wait until the terminal stops scrolling and shows a line ending in `http://localhost:7071//{*route}`.
+Then open **http://localhost:7071** in your browser. That's it.
+
+Answers can take up to a minute to arrive.
+
+**To stop it,** click in the terminal and press **Ctrl+C**.
+
+### Changing the website's look or text?
+
+Use `npm run dev` instead of `npm start`, and open **http://localhost:5173**. The page then updates by itself
+every time you save a file. Stop it with Ctrl+C as well.
+
+### If something goes wrong
+
+| What you see | What to do |
+|---|---|
+| `command not found: python3.14` | Python 3.14 isn't installed. Do step 1. |
+| `command not found: npm` | Node.js isn't installed. Do step 1, then close and reopen VS Code. |
+| The page shows a **sample conversation** with a notice at the top | The app behind the website isn't running. Look in the terminal for a red error message. |
+| Every question gets an error about Databricks | The Databricks values in step 4 are missing or wrong. |
+| `{"detail":"Not Found"}` or "The website hasn't been built yet" | The app was started some other way (for example with F5). Press Ctrl+C and run `npm start`. |
+| You changed a `package.json`, or pulled new changes | Run `npm run setup` again. |
+
+Other messages that look scary but are harmless, plus more detail on running and deploying:
+[docs/running-and-deploying.md](docs/running-and-deploying.md).
+
+## How the code is organized
+
+The app is an Azure Functions app (Python 3.14, v2 programming model).
 
 - `website/backend/function_app.py` is the entry point Azure loads. It only wires things together.
 - `website/backend/api/` is a FastAPI app that handles **every** HTTP request. Endpoints live in `website/backend/api/routers/`.
@@ -90,51 +217,10 @@ These are created by tools. Leave them alone (and don't worry about understandin
 | `.azurite/` | Azurite | The local storage emulator's data. Not committed. |
 | `databricks/genie/fossils_space.json` | `export_genie.py` | Change the dev agent in Databricks and export instead. **Commit it.** |
 
-## Requirements
+## More ways to run things
 
-- **Python 3.14** (pinned in `website/backend/.python-version`)
-- **Node.js LTS** (for Azure Functions Core Tools, Azurite and the frontend build)
-- VS Code with the recommended extensions (prompted on open)
-
-## Setup (Mac and Windows)
-
-Do this once, in a terminal in the `website/` folder. A new VS Code terminal already opens there (the
-prompt ends in `website %`); from the repository's top folder, type `cd website` first.
-
-```bash
-# 1. The Python environment, in website/backend/
-cd backend
-python3.14 -m venv .venv          # Windows: py -3.14 -m venv .venv
-source .venv/bin/activate         # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-npm install -g azure-functions-core-tools@4   # needed for F5 in VS Code
-
-# 2. All the Node packages (Core Tools, Azurite, the website, Pyright), from website/
-cd ..                             # go up from website/backend/ to website/
-npm run setup
-```
-
-When it worked, the last lines say `found 0 vulnerabilities` (or list a few to review; never run
-`npm audit fix --force`). Run `npm run setup` again whenever a `package.json` changes. It works from
-`website/` or `website/backend/`.
-
-Create `website/backend/local.settings.json` (not committed):
-
-```json
-{
-  "IsEncrypted": false,
-  "Values": {
-    "FUNCTIONS_WORKER_RUNTIME": "python",
-    "AzureWebJobsStorage": ""
-  }
-}
-```
-
-## Run locally
-
-Full walkthrough: [docs/running-and-deploying.md](docs/running-and-deploying.md). In short, everything runs
-from `website/` (or `website/backend/`, which works the same) with one command. No need to activate the venv first: the commands use
-`backend/.venv` themselves. Ctrl+C stops everything.
+All commands run from `website/` (or `website/backend/`, which works the same). You don't need to activate
+the venv first: the commands use `backend/.venv` themselves.
 
 | Command | What it does | Open |
 |---|---|---|
@@ -143,13 +229,9 @@ from `website/` (or `website/backend/`, which works the same) with one command. 
 | `npm run build` | Only builds the website (into `backend/static/`) | |
 | `npm run check` | Type-checks the Python code (see below) | |
 
-Use `npm run dev` while working on the website, and `npm start` to try the real setup before pushing.
-If the Function App isn't running, the website shows a saved sample conversation instead of failing.
-
-Other ways to run things:
-
-- **VS Code:** press F5 to start the Function App with the debugger attached (backend only; run the task
+- **VS Code debugger:** press F5 to start the Function App with the debugger attached (backend only; run the task
   "frontend: dev" for the website, or `npm run build` first to have it served at http://localhost:7071).
+  F5 needs Core Tools installed globally once: `npm install -g azure-functions-core-tools@4`.
 - Test the API: http://localhost:7071/api/hello?name=World, or the interactive docs at http://localhost:7071/docs
 - Run a single backend script from `website/` as a module, e.g. `python -m integrations.databricks_client.test_connection`
   (VS Code terminals set `PYTHONPATH=backend` so imports resolve; elsewhere, set it yourself)

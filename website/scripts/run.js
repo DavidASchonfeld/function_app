@@ -46,10 +46,10 @@ function stopWithMessage(message) {
   process.exit(1);
 }
 
-/** Quit early with a clear message if the one-time setup (README.md, "Setup") hasn't been done. */
+/** Quit early with a clear message if the one-time setup (README.md, "Run the website on your computer", step 3) hasn't been done. */
 function checkSetupWasDone() {
   if (!existsSync(VENV_PROGRAMS_FOLDER)) {
-    stopWithMessage('backend/.venv is missing. Create it first (README.md, "Setup").');
+    stopWithMessage('backend/.venv is missing. Create it first (README.md, "Run the website on your computer", step 3).');
   }
   for (const folder of [BACKEND_FOLDER, FRONTEND_FOLDER]) {
     if (!existsSync(path.join(folder, "node_modules"))) {
