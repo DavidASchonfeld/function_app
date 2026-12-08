@@ -5,7 +5,7 @@ The answers come from a **Genie Agent** in Databricks. The website and its API r
 
 ## Run the website on your computer
 
-Follow these steps in order. Steps 1 to 4 are done **once**; after that, you only need step 5.
+Follow these steps in order.
 
 ### Step 1: Install three programs (once)
 
